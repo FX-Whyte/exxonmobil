@@ -1,0 +1,334 @@
+/* ExxonMobil Spouse Vacation Request - Stylesheet */
+
+/* Color palette */
+:root {
+  --primary: #003057;
+  --secondary: #e31837;
+  --accent: #f5f5f5;
+  --text: #222;
+  --border: #d1d5db;
+  --success: #1a7f37;
+  --error: #b91c1c;
+  --focus: #2563eb;
+  --disabled: #bdbdbd;
+  --font: 'Segoe UI', 'Arial', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--accent);
+  color: var(--text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 540px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo {
+  max-width: 180px;
+  margin-bottom: 0.5rem;
+}
+
+h1, h2 {
+  color: var(--primary);
+  margin: 0.5rem 0;
+}
+
+.progress-indicator {
+  margin-bottom: 1.5rem;
+}
+.progress-indicator ol {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: space-between;
+}
+.progress-indicator li {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem 0;
+  border-bottom: 3px solid var(--border);
+  color: var(--primary);
+  font-weight: 500;
+  background: none;
+}
+.progress-indicator li.active,
+.progress-indicator li[aria-current="step"] {
+  border-bottom: 3px solid var(--secondary);
+  color: var(--secondary);
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 1rem;
+  background: #fafbfc;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--focus);
+  outline: none;
+}
+.form-group .error {
+  color: var(--error);
+  font-size: 0.92em;
+  margin-top: 0.2rem;
+  min-height: 1.1em;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  background: #f7f9fa;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.7rem;
+}
+.radio-option input[type="radio"] {
+  margin-top: 0.2rem;
+}
+.radio-option .fee-breakdown {
+  font-size: 0.97em;
+  color: #444;
+  margin-top: 0.2rem;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.checkbox-group input[type="checkbox"] {
+  margin-top: 0.2rem;
+}
+
+.payment-info {
+  background: #eaf3fa;
+  border-left: 4px solid var(--primary);
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.2rem;
+  font-size: 1.01em;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+.btn-primary,
+.btn-secondary {
+  padding: 0.6rem 1.3rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary {
+  background: var(--secondary);
+  color: #fff;
+}
+.btn-primary:disabled {
+  background: var(--disabled);
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: #eaf3fa;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+.btn-secondary:disabled {
+  background: var(--disabled);
+  color: #fff;
+  cursor: not-allowed;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+}
+.spinner {
+  border: 4px solid #eaf3fa;
+  border-top: 4px solid var(--secondary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+.success-view {
+  text-align: center;
+  margin: 2rem 0;
+}
+.success-view h2 {
+  color: var(--success);
+}
+.success-view .btn-primary {
+  margin-top: 1.5rem;
+}
+
+footer {
+  text-align: center;
+  margin: 2rem 0 1rem 0;
+  color: #888;
+  font-size: 0.97em;
+}
+
+.modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.13);
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  margin-top: 1.2rem;
+}
+
+.error-view {
+  text-align: center;
+  color: var(--error);
+  margin: 2rem 0;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+.filters {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+#requests-table-container {
+  overflow-x: auto;
+}
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+.requests-table th, .requests-table td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.5rem;
+  text-align: left;
+}
+.requests-table th {
+  background: #f7f9fa;
+  color: var(--primary);
+  font-weight: 600;
+}
+.requests-table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+.requests-table tr:hover {
+  background: #f1f5fa;
+}
+.status-badge {
+  padding: 0.2em 0.7em;
+  border-radius: 12px;
+  font-size: 0.97em;
+  font-weight: 600;
+  color: #fff;
+  display: inline-block;
+}
+.status-pending { background: #f59e42; }
+.status-approved { background: #1a7f37; }
+.status-rejected { background: #b91c1c; }
+.status-paid { background: #2563eb; }
+
+#pagination {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin-bottom: 1.5rem;
+}
+.pagination-btn {
+  padding: 0.3em 0.9em;
+  border: 1px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1em;
+}
+.pagination-btn.active,
+.pagination-btn:focus {
+  background: var(--primary);
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem 0.3rem;
+  }
+  .modal-content {
+    padding: 1rem 0.5rem;
+  }
+  .filters {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .dashboard-header {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+}

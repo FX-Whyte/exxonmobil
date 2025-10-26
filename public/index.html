@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Spouse Vacation Request | ExxonMobil</title>
+  <link rel="icon" type="image/x-icon" href="logo/Exxonlogo.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+  <img src="logo/Exxonlogo.png" alt="ExxonMobil Logo" class="logo">
+      <h1>Spouse Vacation Request Form</h1>
+    </header>
+    <div id="form-wizard">
+      <!-- Progress Indicator -->
+      <nav class="progress-indicator" aria-label="Form Progress">
+        <ol>
+          <li id="step1-indicator" class="active" aria-current="step">1. Personal Info</li>
+          <li id="step2-indicator">2. Vacation Details</li>
+        </ol>
+      </nav>
+      <!-- Step 1: Personal Info -->
+      <form id="step1-form" autocomplete="off" novalidate>
+        <h2>Step 1: Personal Information</h2>
+        <div class="form-group">
+          <label for="employeeName">Employee Name (Requestor) <span aria-hidden="true">*</span></label>
+          <input type="text" id="employeeName" name="employeeName" required autocomplete="name">
+          <span class="error" id="employeeName-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="employeeId">Employee ID <span aria-hidden="true">*</span></label>
+          <input type="text" id="employeeId" name="employeeId" required pattern="^[A-Za-z0-9\-]+$" autocomplete="off">
+          <span class="error" id="employeeId-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="spouseName">Spouse Name <span aria-hidden="true">*</span></label>
+          <input type="text" id="spouseName" name="spouseName" required>
+          <span class="error" id="spouseName-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+          <span class="error" id="email-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
+          <input type="tel" id="phone" name="phone" required pattern="^\+?[0-9\s\-]{7,20}$" autocomplete="tel">
+          <span class="error" id="phone-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="department">Department <span aria-hidden="true">*</span></label>
+          <select id="department" name="department" required>
+            <option value="">Select Department</option>
+            <option>Human Resources</option>
+            <option>Finance</option>
+            <option>Operations</option>
+            <option>IT</option>
+            <option>Legal</option>
+            <option>Other</option>
+          </select>
+          <span class="error" id="department-error"></span>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="to-step2" class="btn-primary">Next</button>
+        </div>
+      </form>
+      <!-- Step 2: Vacation Details -->
+      <form id="step2-form" autocomplete="off" novalidate style="display:none;">
+        <h2>Step 2: Vacation Details</h2>
+        <fieldset>
+          <legend>Vacation Package Selection <span aria-hidden="true">*</span></legend>
+          <div class="form-group" id="package-options">
+            <!-- JS will populate dropdown -->
+          </div>
+          <span class="error" id="package-error"></span>
+        </fieldset>
+        <div class="form-group">
+          <label for="paymentRegion">Payment Region <span aria-hidden="true">*</span></label>
+          <select id="paymentRegion" name="paymentRegion" required>
+            <option value="">Select Region</option>
+            <option>United States</option>
+            <option>Europe</option>
+            <option>Asia</option>
+          </select>
+          <span class="error" id="paymentRegion-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="startDate">Preferred Start Date <span aria-hidden="true">*</span></label>
+          <input type="date" id="startDate" name="startDate" required>
+          <span class="error" id="startDate-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="comments">Additional Comments (optional)</label>
+          <textarea id="comments" name="comments" rows="3" maxlength="500"></textarea>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="acknowledgement" name="acknowledgement" required>
+          <label for="acknowledgement">
+            I acknowledge that this fund will be used in case of additional budgetary expenses and agree to the terms and conditions of the vacation request process. <span aria-hidden="true">*</span>
+          </label>
+          <span class="error" id="acknowledgement-error"></span>
+        </div>
+        <div class="payment-info">
+          <strong>Payment must be made via bank transfer only.</strong><br>
+          After submitting this form, detailed payment instructions will be sent via email.
+        </div>
+        <div class="form-actions">
+          <button type="button" id="back-to-step1" class="btn-secondary">Back</button>
+          <button type="button" id="review-submit" class="btn-primary">Review & Submit</button>
+        </div>
+      </form>
+      <!-- Confirmation Modal -->
+      <div id="confirmation-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none;">
+        <div class="modal-content">
+          <h2 id="modal-title">Confirm Your Submission</h2>
+          <div id="confirmation-summary"></div>
+          <div class="modal-actions">
+            <button type="button" id="cancel-submit" class="btn-secondary">Cancel</button>
+            <button type="button" id="confirm-submit" class="btn-primary">Submit Request</button>
+          </div>
+        </div>
+      </div>
+      <!-- Loading Spinner -->
+      <div id="loading" class="loading" style="display:none;" aria-live="polite">
+        <div class="spinner"></div>
+        <span>Submitting your request...</span>
+      </div>
+      <!-- Success View -->
+      <div id="success-view" class="success-view" style="display:none;">
+        <h2>Thank You!</h2>
+        <p>Your spouse vacation request has been submitted successfully.</p>
+        <p>Your reference ID: <span id="reference-id"></span></p>
+        <p>Next steps:</p>
+        <ul>
+          <li>You will receive an email with payment instructions shortly.</li>
+          <li>An admin will review your request and update you via email.</li>
+        </ul>
+        <a href="index.html" class="btn-primary">Submit Another Request</a>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <small>&copy; 2025 ExxonMobil. All rights reserved.</small>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

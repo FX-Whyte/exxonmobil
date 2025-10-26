@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin Dashboard | Spouse Vacation Requests</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="admin.js"></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+  <img src="logo/Exxonlogo.png" alt="ExxonMobil Logo" class="logo">
+      <h1>Admin Dashboard</h1>
+    </header>
+    <div id="admin-app">
+      <!-- Login Form -->
+      <form id="admin-login-form" autocomplete="off" novalidate>
+        <h2>Admin Login</h2>
+        <div class="form-group">
+          <label for="admin-email">Email</label>
+          <input type="email" id="admin-email" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" required autocomplete="current-password">
+        </div>
+        <span class="error" id="admin-login-error"></span>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Login</button>
+        </div>
+      </form>
+      <!-- Admin Dashboard -->
+      <section id="dashboard" style="display:none;">
+        <div class="dashboard-header">
+          <span id="admin-user"></span>
+          <button id="logout-btn" class="btn-secondary">Logout</button>
+        </div>
+        <h2>Spouse Vacation Requests</h2>
+        <div class="filters">
+          <label>
+            Status:
+            <select id="filter-status">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label>
+            Package:
+            <select id="filter-package">
+              <option value="">All</option>
+              <option value="1m">1 Month</option>
+              <option value="2m">2 Months</option>
+              <option value="3m">3 Months</option>
+              <option value="4m">4 Months</option>
+              <option value="5m">5 Months</option>
+              <option value="6m">6 Months</option>
+            </select>
+          </label>
+          <label>
+            Sort by:
+            <select id="sort-by">
+              <option value="createdAt_desc">Newest</option>
+              <option value="createdAt_asc">Oldest</option>
+            </select>
+          </label>
+        </div>
+        <div id="requests-table-container">
+          <!-- Table will be rendered here -->
+        </div>
+        <div id="pagination"></div>
+        <!-- Modal for details and actions -->
+        <div id="request-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="request-modal-title" style="display:none;">
+          <div class="modal-content">
+            <h2 id="request-modal-title">Request Details</h2>
+            <div id="request-details"></div>
+            <div class="modal-actions">
+              <select id="update-status">
+                <option value="">Update Status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="paid">Paid</option>
+              </select>
+              <button id="save-status" class="btn-primary">Save</button>
+              <button id="send-email" class="btn-secondary">Send/Resend Payment Email</button>
+              <button id="close-modal" class="btn-secondary">Close</button>
+            </div>
+            <span class="error" id="modal-error"></span>
+          </div>
+        </div>
+      </section>
+      <!-- Not Authorized Message -->
+      <div id="not-authorized" class="error-view" style="display:none;">
+        <h2>Access Denied</h2>
+        <p>Your account does not have admin privileges.</p>
+        <button id="logout-btn2" class="btn-secondary">Logout</button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <small>&copy; 2025 ExxonMobil. Admin Portal.</small>
+  </footer>
+  <script src="admin.js"></script>
+</body>
+</html>
